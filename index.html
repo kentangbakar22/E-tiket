@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-TIKET TN - Booking Tiket Pendakian Indonesia</title>
+    <meta name="description" content="Sistem Booking Online Tiket Pendakian Gunung di Seluruh Indonesia.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Unicons for icons -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="uil uil-mountains"></i> <span>E-TIKET <strong>TN</strong></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#destinations">Destinasi</a></li>
+            <li><a href="#panduan">Panduan</a></li>
+            <li><a href="#quota">Cek Kuota</a></li>
+            <li><a href="#my-tickets">Tiket Saya</a></li>
+            <li id="auth-menu"><a href="login.html" class="btn-login">Login / Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Taklukkan Atap-Atap Indonesia</h1>
+            <p>Platform booking tiket pendakian gunung terpadu di Indonesia. Pesan simaksi online untuk Semeru, Rinjani, Kerinci, dan banyak lagi.</p>
+            <div class="hero-search">
+                <input type="text" id="search-input" placeholder="Cari gunung (misal: Rinjani)...">
+                <button id="search-btn">Cari Sekarang</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Destinations Grid -->
+    <section id="destinations">
+        <div class="section-header">
+            <h2>Destinasi Favorit Pendaki</h2>
+            <p>Puncak-puncak ikonik yang wajib kamu kunjungi setidaknya sekali seumur hidup.</p>
+        </div>
+        <div class="route-grid">
+            <div class="route-card">
+                <div class="route-img" style="background-image: url('assets/ranukumbolo.jpg');">
+                    <span class="route-badge">Paradise</span>
+                </div>
+                <div class="route-info">
+                    <h3>Ranukumbolo</h3>
+                    <p>Danau ikonik di kaki Gunung Semeru yang menjadi destinasi impian bagi setiap pendaki di Indonesia.</p>
+                    <button onclick="selectAndBook('Ranukumbolo')" class="btn-book">Booking Tiket</button>
+                </div>
+            </div>
+            <div class="route-card">
+                <div class="route-img" style="background-image: url('assets/rinjani.jpg');">
+                    <span class="route-badge">Best View</span>
+                </div>
+                <div class="route-info">
+                    <h3>Gunung Rinjani</h3>
+                    <p>Danau Segara Anak yang mempesona menjadikan Rinjani salah satu gunung terindah di Asia Tenggara.</p>
+                    <button onclick="selectAndBook('Gunung Rinjani')" class="btn-book">Booking Tiket</button>
+                </div>
+            </div>
+            <div class="route-card">
+                <div class="route-img" style="background-image: url('assets/prau.jpg');">
+                    <span class="route-badge">Best View</span>
+                </div>
+                <div class="route-info">
+                    <h3>Gunung Prau</h3>
+                    <p>Menawarkan pemandangan golden sunrise terbaik di Asia Tenggara dengan latar deretan gunung yang megah.</p>
+                    <button onclick="selectAndBook('Gunung Prau')" class="btn-book">Booking Tiket</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Panduan Booking Section -->
+    <section id="panduan">
+        <div class="section-header">
+            <h2>Panduan Booking Online</h2>
+            <p>Ikuti langkah-langkah di bawah ini untuk melakukan pemesanan tiket pendakian.</p>
+        </div>
+        <div class="panduan-container">
+            <div class="panduan-grid">
+                <div class="panduan-card">
+                    <div class="panduan-num">1</div>
+                    <h3>Registrasi Akun</h3>
+                    <ul>
+                        <li>Klik menu <strong>Login / Register</strong> di pojok kanan atas.</li>
+                        <li>Pilih tab <strong>Daftar</strong> jika belum memiliki akun.</li>
+                        <li>Masukkan data diri sesuai KTP/Paspor yang berlaku.</li>
+                        <li>Pastikan nomor WhatsApp aktif untuk verifikasi.</li>
+                    </ul>
+                </div>
+                <div class="panduan-card">
+                    <div class="panduan-num">2</div>
+                    <h3>Proses Booking</h3>
+                    <ul>
+                        <li>Pilih gunung yang dituju pada menu <strong>Destinasi</strong>.</li>
+                        <li>Cek ketersediaan kuota pada menu <strong>Cek Kuota</strong>.</li>
+                        <li>Isi formulir pemesanan dengan teliti.</li>
+                        <li>Satu akun maksimal memesan untuk 10 orang.</li>
+                    </ul>
+                </div>
+                <div class="panduan-card">
+                    <div class="panduan-num">3</div>
+                    <h3>Pembatalan</h3>
+                    <ul>
+                        <li>Pembatalan dapat dilakukan melalui menu <strong>Tiket Saya</strong>.</li>
+                        <li>Klik tombol <strong>Batal</strong> pada tiket yang ingin dibatalkan.</li>
+                        <li>Pembatalan tidak dapat dilakukan jika sudah melewati hari H.</li>
+                    </ul>
+                </div>
+                <div class="panduan-card">
+                    <div class="panduan-num">4</div>
+                    <h3>Mulai Pendakian</h3>
+                    <ul>
+                        <li>Siapkan <strong>E-Ticket</strong> (digital atau cetak) dan KTP asli.</li>
+                        <li>Tunjukkan bukti tiket ke petugas di pos perizinan.</li>
+                        <li>Petugas akan melakukan validasi data dan barang bawaan.</li>
+                        <li>Scan masuk untuk memulai aktivitas pendakian.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quota Table -->
+    <section id="quota" style="background: #f1f3f5;">
+        <div class="section-header">
+            <h2>Informasi Kuota Harian</h2>
+            <p>Pantau sisa kuota harian untuk memastikan ketersediaan tempat di tanggal yang Anda inginkan.</p>
+        </div>
+        <div class="quota-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Gunung & Wilayah</th>
+                        <th>Kapasitas Total</th>
+                        <th>Sudah Terisi</th>
+                        <th>Sisa Kuota</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="quota-body">
+                    <!-- Data will be populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Booking Form Section (Moved to Bottom) -->
+    <section id="booking" class="booking-section">
+        <div class="booking-overlay">
+            <div class="section-header">
+                <h2>Formulir Pemesanan Tiket</h2>
+                <p>Silakan lengkapi formulir di bawah ini untuk mendapatkan Simaksi Anda.</p>
+            </div>
+            <form id="booking-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="mountain">Pilih Gunung</label>
+                        <select id="mountain" required>
+                            <option value="" disabled selected>-- Pilih Gunung --</option>
+                            <option value="Ranukumbolo">Ranukumbolo (Semeru)</option>
+                            <option value="Gunung Sindoro">Gunung Sindoro (Jateng)</option>
+                            <option value="Gunung Gede Pangrango">Gunung Gede Pangrango (Jabar)</option>
+                            <option value="Gunung Prau">Gunung Prau (Jateng)</option>
+                            <option value="Gunung Kerinci">Gunung Kerinci (Sumatra)</option>
+                            <option value="Gunung Rinjani">Gunung Rinjani (Lombok)</option>
+                            <option value="Gunung Sumbing">Gunung Sumbing (Jateng)</option>
+                            <option value="Gunung Lawu">Gunung Lawu (Jateng/Jatim)</option>
+                            <option value="Gunung Slamet">Gunung Slamet (Jateng)</option>
+                            <option value="Gunung Papandayan">Gunung Papandayan (Jabar)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="via">Pilih Jalur / Via</label>
+                        <select id="via" required disabled>
+                            <option value="" disabled selected>-- Pilih Gunung Dahulu --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Tanggal Pendakian</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="members">Jumlah Personel</label>
+                        <input type="number" id="members" min="1" max="10" placeholder="Maks 10 orang" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="leader-name">Nama Ketua Rombongan</label>
+                        <input type="text" id="leader-name" placeholder="Nama sesuai kartu identitas" required>
+                    </div>
+                    <div class="form-group" style="grid-column: span 2;">
+                        <label for="contact">Nomor WhatsApp (Aktif)</label>
+                        <input type="tel" id="contact" placeholder="08xx-xxxx-xxxx" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Proses Booking Sekarang <i class="uil uil-arrow-right"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Tickets Section -->
+    <section id="my-tickets">
+        <div class="section-header">
+            <h2>E-Ticket Saya</h2>
+            <p>Kelola dan cetak tiket pendakian Anda yang telah terdaftar di sistem.</p>
+        </div>
+        <div id="tickets-container" class="tickets-grid">
+            <!-- Data will be populated by JS -->
+        </div>
+    </section>
+
+    <!-- Receipt Modal -->
+    <div id="receipt-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <div id="receipt-details">
+                <!-- Receipt details will be rendered by JS -->
+            </div>
+            <div style="margin-top: 20px; text-align: center;">
+                <button onclick="window.print()" class="btn-submit" style="width: auto; padding: 10px 30px;"><i class="uil uil-print"></i> Cetak E-Ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BMKG Weather Section -->
+    <section id="weather" class="weather-section">
+        <div class="section-header">
+            <h2>Info Cuaca BMKG</h2>
+            <p>Informasi prakiraan cuaca terkini di wilayah pegunungan untuk keamanan pendakian Anda.</p>
+        </div>
+        <div class="weather-container">
+            <div class="weather-grid" id="weather-grid">
+                <!-- Weather data will be populated by JS -->
+            </div>
+            <div class="bmkg-link">
+                <p>Sumber Data: <strong>Badan Meteorologi, Klimatologi, dan Geofisika (BMKG)</strong></p>
+    <!-- Weather Section -->
+    <section id="updates" class="updates-section">
+        <div class="section-header">
+            <h2>Prakiraan Cuaca Pegunungan</h2>
+            <p>Informasi cuaca terkini dari BMKG untuk persiapan pendakian Anda.</p>
+        </div>
+        
+        <div class="updates-container">
+            <!-- BMKG Weather Dashboard -->
+            <div class="weather-dashboard">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <h3 style="margin:0;"><i class="uil uil-cloud-sun"></i> Prakiraan Cuaca BMKG</h3>
+                    <span id="weather-date" style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600;"></span>
+                </div>
+                <div class="weather-grid" id="weather-grid">
+                    <!-- Weather data will be populated by JS -->
+                </div>
+                <div class="bmkg-footer">
+                    <span>Sumber: BMKG Indonesia</span>
+                    <a href="https://www.bmkg.go.id/" target="_blank">Lihat Selengkapnya <i class="uil uil-external-link-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/628123456789" class="wa-float" target="_blank">
+        <i class="uil uil-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Tentang E-TIKET TN</h4>
+                <p>E-TIKET TN adalah platform agregator perizinan pendakian gunung di Indonesia untuk memudahkan pendaki dalam merencanakan petualangan.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Link Penting</h4>
+                <ul>
+                    <li><a href="#">Panduan Simaksi</a></li>
+                    <li><a href="#">Standar Peralatan</a></li>
+                    <li><a href="#">Ketentuan Porter</a></li>
+                    <li><a href="#">Info Cuaca BMKG</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Layanan Bantuan</h4>
+                <ul>
+                    <li><i class="uil uil-envelope"></i> support@indopeaks.id</li>
+                    <li><i class="uil uil-phone"></i> +62 812-3456-7890</li>
+                    <li><i class="uil uil-instagram"></i> @e_tiket_tn</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 E-TIKET TN Indonesia. Melangkah Menuju Puncak.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
