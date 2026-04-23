@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - E-TIKET TN</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 51, 102, 0.6), rgba(0, 51, 102, 0.6)), url('merbabu_hero_background_1776903671342.png') no-repeat center center/cover;
+        }
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.5s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-header h1 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .login-header p {
+            color: var(--text-muted);
+        }
+        .auth-toggle {
+            display: flex;
+            background: #f1f3f5;
+            padding: 5px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .auth-toggle button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .auth-toggle button.active {
+            background: white;
+            color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .social-login {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .btn-social {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .btn-social:hover {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-header">
+            <h1><i class="uil uil-mountains"></i> E-TIKET <strong>TN</strong></h1>
+            <p id="auth-subtitle">Masuk untuk mengelola pendakian Anda</p>
+        </div>
+
+        <div class="auth-toggle">
+            <button id="tab-login" class="active" onclick="toggleAuth('login')">Masuk</button>
+            <button id="tab-register" onclick="toggleAuth('register')">Daftar</button>
+        </div>
+
+        <form id="auth-form">
+            <div class="form-group" id="name-group" style="display: none;">
+                <label for="name">Nama Lengkap</label>
+                <input type="text" id="name" placeholder="Nama sesuai KTP">
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="contoh@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Min. 8 karakter" required>
+            </div>
+            <button type="submit" class="btn-submit" id="auth-btn">Masuk Sekarang</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px; color: var(--text-muted); font-size: 0.9rem;">
+            Atau masuk dengan
+        </div>
+
+        <div class="social-login">
+            <button class="btn-social"><i class="uil uil-google" style="color: #db4437;"></i> Google</button>
+            <button class="btn-social"><i class="uil uil-facebook" style="color: #4267B2;"></i> Facebook</button>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="index.html" style="color: var(--secondary-color); text-decoration: none; font-weight: 600; font-size: 0.9rem;">
+                <i class="uil uil-arrow-left"></i> Kembali ke Beranda
+            </a>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        let currentMode = 'login';
+        
+        function toggleAuth(mode) {
+            currentMode = mode;
+            const nameGroup = document.getElementById('name-group');
+            const authBtn = document.getElementById('auth-btn');
+            const authSubtitle = document.getElementById('auth-subtitle');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+            const nameInput = document.getElementById('name');
+
+            if (mode === 'register') {
+                nameGroup.style.display = 'block';
+                nameInput.required = true;
+                authBtn.innerText = 'Daftar Sekarang';
+                authSubtitle.innerText = 'Buat akun baru untuk mulai booking';
+                tabRegister.classList.add('active');
+                tabLogin.classList.remove('active');
+            } else {
+                nameGroup.style.display = 'none';
+                nameInput.required = false;
+                authBtn.innerText = 'Masuk Sekarang';
+                authSubtitle.innerText = 'Masuk untuk mengelola pendakian Anda';
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+            }
+        }
+
+        // Pass mode to auth.js
+        document.getElementById('auth-form').addEventListener('submit', (e) => {
+            // mode is handled in auth.js by checking button text or global variable
+            window.authMode = currentMode;
+        });
+    </script>
+</body>
+</html>
